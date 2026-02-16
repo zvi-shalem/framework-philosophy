@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>מסגרת + אלכסון — מינישטה | צבי שלם</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+  background: #f5f5f8;
+  color: #1a1a2e;
+  direction: rtl;
+  line-height: 1.8;
+  font-size: 17px;
+}
+
+/* ── NAV ── */
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: #1a1a2e;
+  color: #fff;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  white-space: nowrap;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.25);
+}
+nav .brand {
+  font-weight: 700;
+  font-size: 1.05em;
+  color: #ff8800;
+  flex-shrink: 0;
+  padding: 12px 0;
+}
+nav a {
+  color: #ccc;
+  text-decoration: none;
+  font-size: 0.85em;
+  padding: 12px 4px;
+  border-bottom: 2px solid transparent;
+  transition: 0.2s;
+  flex-shrink: 0;
+}
+nav a:hover, nav a.active { color: #ff8800; border-bottom-color: #ff8800; }
+nav .wing-label {
+  color: #ff8800;
+  font-weight: 700;
+  font-size: 0.88em;
+  flex-shrink: 0;
+  padding: 12px 2px;
+}
+nav .divider {
+  width: 2px;
+  height: 24px;
+  background: #667eea;
+  flex-shrink: 0;
+  margin: 0 6px;
+  border-radius: 1px;
+}
+
+/* ── HERO ── */
+.hero {
+  background: linear-gradient(135deg, #1a1a2e 0%, #2a5a8a 100%);
+  color: #fff;
+  padding: 60px 20px 50px;
+  text-align: center;
+}
+.hero h1 {
+  font-size: 2em;
+  font-weight: 700;
+  margin-bottom: 12px;
+  line-height: 1.4;
+}
+.hero .subtitle {
+  font-size: 1.1em;
+  color: #b0c4de;
+  margin-bottom: 6px;
+}
+.hero .author {
+  font-size: 0.95em;
+  color: #ff8800;
+  margin-top: 8px;
+}
+
+/* ── CONTENT ── */
+.container {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 30px 20px 80px;
+}
+
+/* TOC */
+.toc {
+  background: #fff;
+  border-radius: 8px;
+  padding: 24px 28px;
+  margin-bottom: 36px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+}
+.toc h2 {
+  font-size: 1.2em;
+  color: #2a5a8a;
+  margin-bottom: 14px;
+  border-bottom: 2px solid #667eea;
+  padding-bottom: 6px;
+}
+.toc h3 {
+  font-size: 1.05em;
+  color: #ff8800;
+  margin: 16px 0 8px;
+  font-weight: 700;
+}
+.toc ol {
+  padding-right: 22px;
+  font-size: 0.95em;
+}
+.toc li { margin-bottom: 5px; }
+.toc a { color: #2a5a8a; text-decoration: none; }
+.toc a:hover { color: #ff8800; text-decoration: underline; }
+
+/* WING DIVIDER */
+.wing-divider {
+  text-align: center;
+  margin: 40px 0 30px;
+  position: relative;
+}
+.wing-divider::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #667eea, transparent);
+}
+.wing-divider span {
+  background: #f5f5f8;
+  padding: 0 20px;
+  position: relative;
+  font-size: 1.3em;
+  font-weight: 700;
+  color: #ff8800;
+}
+
+/* SECTIONS */
+.section {
+  background: #fff;
+  border-radius: 8px;
+  padding: 32px 28px;
+  margin-bottom: 28px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+}
+.section h2 {
+  font-size: 1.5em;
+  color: #1a1a2e;
+  margin-bottom: 18px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid #667eea;
+}
+.section h3 {
+  font-size: 1.15em;
+  color: #2a5a8a;
+  margin: 22px 0 10px;
+}
+.section h4 {
+  font-size: 1.02em;
+  color: #444;
+  margin: 16px 0 8px;
+}
+.section p {
+  margin-bottom: 14px;
+  text-align: justify;
+}
+.section ul, .section ol {
+  padding-right: 24px;
+  margin-bottom: 14px;
+}
+.section li { margin-bottom: 6px; }
+
+/* BLOCKQUOTES */
+blockquote {
+  background: #f0f4fa;
+  border-right: 4px solid #667eea;
+  padding: 14px 20px;
+  margin: 14px 0;
+  border-radius: 0 6px 6px 0;
+  font-size: 0.96em;
+  color: #333;
+  line-height: 1.7;
+}
+blockquote.english {
+  direction: ltr;
+  text-align: left;
+  border-right: none;
+  border-left: 4px solid #667eea;
+  border-radius: 6px 0 0 6px;
+  font-style: italic;
+}
+blockquote .source {
+  display: block;
+  margin-top: 6px;
+  font-size: 0.88em;
+  color: #666;
+  font-style: normal;
+}
+
+/* MEANING BOX */
+.meaning {
+  background: #fff8f0;
+  border-right: 3px solid #ff8800;
+  padding: 10px 16px;
+  margin: 8px 0 14px;
+  border-radius: 0 5px 5px 0;
+  font-size: 0.94em;
+  color: #6b4500;
+}
+
+/* HIGHLIGHT BOX */
+.highlight-box {
+  background: linear-gradient(135deg, #fff3e0, #fff8f0);
+  border: 1px solid #ffcc80;
+  padding: 18px 22px;
+  border-radius: 8px;
+  font-weight: 600;
+  text-align: center;
+  font-size: 1.05em;
+  color: #bf360c;
+  margin: 18px 0;
+}
+
+/* PIPELINE DIAGRAM */
+.pipeline {
+  background: #1a1a2e;
+  color: #b0c4de;
+  padding: 18px 22px;
+  border-radius: 8px;
+  font-family: 'Courier New', monospace;
+  font-size: 0.9em;
+  line-height: 1.6;
+  direction: ltr;
+  text-align: center;
+  margin: 14px 0;
+  overflow-x: auto;
+  white-space: pre-wrap;
+}
+.pipeline .highlight { color: #ff8800; font-weight: 700; }
+
+/* TABLES */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 14px 0;
+  font-size: 0.95em;
+}
+th {
+  background: #667eea;
+  color: #fff;
+  padding: 10px 14px;
+  text-align: right;
+  position: sticky;
+  top: 44px;
+  z-index: 5;
+}
+td {
+  padding: 8px 14px;
+  border-bottom: 1px solid #e8e8e8;
+}
+tr:hover td { background: #f8faff; }
+td:first-child { font-weight: 700; color: #2a5a8a; white-space: nowrap; min-width: 60px; }
+
+/* LENS TEMPLATE */
+.lens-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  margin: 14px 0;
+}
+.lens-card {
+  background: #f8faff;
+  border-radius: 6px;
+  padding: 14px 18px;
+  border-right: 3px solid #667eea;
+}
+.lens-card.epistemological { border-right-color: #2a5a8a; }
+.lens-card.psychological { border-right-color: #ff8800; }
+.lens-card.institutional { border-right-color: #bf360c; }
+.lens-card h4 {
+  font-size: 0.95em;
+  margin: 0 0 6px;
+}
+.lens-card.epistemological h4 { color: #2a5a8a; }
+.lens-card.psychological h4 { color: #ff8800; }
+.lens-card.institutional h4 { color: #bf360c; }
+
+/* STATUS BADGES */
+.status {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 12px;
+  font-size: 0.82em;
+  font-weight: 600;
+}
+.status.done { background: #e8f5e9; color: #2e7d32; }
+.status.partial { background: #fff3e0; color: #e65100; }
+.status.missing { background: #ffebee; color: #c62828; }
+
+/* FOOTER */
+footer {
+  text-align: center;
+  padding: 30px 20px;
+  color: #888;
+  font-size: 0.85em;
+}
+footer a { color: #667eea; text-decoration: none; }
+footer a:hover { text-decoration: underline; }
+
+@media (max-width: 600px) {
+  .hero h1 { font-size: 1.5em; }
+  .section { padding: 20px 16px; }
+  nav { gap: 10px; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="brand">מינישטה</span>
+  <span class="wing-label">מסגרת</span>
+  <a href="#fw-intro">מבוא</a>
+  <a href="#fw-strengths">חוזקות</a>
+  <a href="#fw-gaps">פערים</a>
+  <a href="#fw-short">קצר</a>
+  <a href="#fw-medium">בינוני</a>
+  <a href="#fw-long">ארוך</a>
+  <span class="divider"></span>
+  <span class="wing-label">אלכסון</span>
+  <a href="#diag-intro">עדשה</a>
+  <a href="#diag-lenses">שלוש עדשות</a>
+  <a href="#diag-concepts">מושגים</a>
+  <a href="#diag-sociology">סוציולוגיה</a>
+  <a href="#diag-psychology">פסיכולוגיה</a>
+  <a href="#diag-education">חינוך</a>
+  <a href="#diag-law">משפט</a>
+  <a href="#diag-health">בריאות</a>
+</nav>
+
+<!-- ══════ HERO ══════ -->
+<div class="hero">
+  <h1>מסגרת + אלכסון</h1>
+  <div class="subtitle">שתי כנפיים: שכלול מסגרת העבודה ויישום העדשה הפילוסופית</div>
+  <div class="author">צבי שלם — פרויקט אלכסון</div>
+</div>
+
+<div class="container">
+
+<!-- ══════ TOC ══════ -->
+<div class="toc">
+  <h2>תוכן עניינים</h2>
+  <h3>כנף א' — שכלול המסגרת</h3>
+  <ol>
+    <li><a href="#fw-intro">מה זה persistent-team</a></li>
+    <li><a href="#fw-strengths">חוזקות נוכחיות</a></li>
+    <li><a href="#fw-gaps">פערים קריטיים</a></li>
+    <li><a href="#fw-short">מפת דרכים — טווח קצר</a></li>
+    <li><a href="#fw-medium">מפת דרכים — טווח בינוני</a></li>
+    <li><a href="#fw-long">מפת דרכים — טווח ארוך</a></li>
+  </ol>
+  <h3>כנף ב' — העדשה האלכסונית</h3>
+  <ol start="7">
+    <li><a href="#diag-intro">מסגרת האלכסון: עדשה אחת, תחומים רבים</a></li>
+    <li><a href="#diag-lenses">שלוש עדשות ניתוח</a></li>
+    <li><a href="#diag-concepts">מושגי מפתח</a></li>
+    <li><a href="#diag-method">מתודולוגיה</a></li>
+    <li><a href="#diag-sociology">יישום: סוציולוגיה</a></li>
+    <li><a href="#diag-psychology">יישום: פסיכולוגיה</a></li>
+    <li><a href="#diag-education">יישום: חינוך</a></li>
+    <li><a href="#diag-law">יישום: משפט</a></li>
+    <li><a href="#diag-health">יישום: רפואה ובריאות</a></li>
+    <li><a href="#diag-synthesis">סינתזה: למה עדשה אחת</a></li>
+  </ol>
+</div>
+
+<!-- ╔═══════════════════════════════════════════════════╗ -->
+<!-- ║         WING 1 — FRAMEWORK PERFECTION            ║ -->
+<!-- ╚═══════════════════════════════════════════════════╝ -->
+
+<div class="wing-divider"><span>כנף א' — שכלול המסגרת</span></div>
+
+<!-- ══════ FW-INTRO ══════ -->
+<div class="section" id="fw-intro">
+  <h2>מה זה persistent-team</h2>
+
+  <p>persistent-team היא מסגרת לבניית צוותי סוכנים שצוברים ידע בין הרצות. כל סוכן חי להרצה אחת — הוא נזכר בניסיון קודם, עובד, מפקיד את מה שלמד, ומת. הגלגול הבא ממשיך מאותה נקודה.</p>
+
+  <div class="pipeline">
+<span class="highlight">Incarnation 1</span>          <span class="highlight">Incarnation 2</span>          <span class="highlight">Incarnation 3</span>
+  recall()                 recall()                 recall()
+  work()                   work()                   work()
+  learn()                  learn()                  learn()
+  deposit ──────────► <span class="highlight">team.json</span> ◄──────────── deposit
+  </div>
+
+  <p>העיקרון המרכזי: <strong>הסוכן מביא אינטליגנציה. ה-JSON מביא המשכיות.</strong> אין מסד נתונים, אין מצב חיצוני — קובץ JSON אחד הוא הזיכרון כולו של הצוות.</p>
+
+  <div class="meaning">
+    מסמך זה אינו עוסק במה שהמסגרת <em>עושה</em> — לכך ראו את <a href="https://aosshalem-dev.github.io/framework-site/" style="color: #6b4500;">אתר המסגרת</a>. מסמך זה עוסק ב<strong>לאן המסגרת צריכה להתקדם</strong>.
+  </div>
+</div>
+
+<!-- ══════ FW-STRENGTHS ══════ -->
+<div class="section" id="fw-strengths">
+  <h2>חוזקות נוכחיות</h2>
+
+  <h3>זיכרון JSON מתמשך</h3>
+  <p>כל צוות שומר את הניסיון שלו בקובץ <code>team.json</code> אחד. שלוש שכבות: זהות (מי הסוכן), תצורה (איך הוא עובד), ניסיון (מה למד). <code>git diff team.json</code> מראה בדיוק מה הצוות למד בין הרצות.</p>
+
+  <h3>שער PreToolUse</h3>
+  <p>וו (hook) שנאכף אוטומטית חוסם כל עריכה עד שהסוכן קרא את ה-CLAUDE.md של הפרויקט, את ה-team.json, ולפחות לוג אחד מהפעלות קודמות. מנגנון אכיפה — לא בקשה.</p>
+
+  <h3>רישום הפעלות</h3>
+  <p>ווים מתעדים הכול באפס מאמץ מצד הסוכן: התחלת/סיום הפעלה, כל פרומפט של המשתמש, כל שינוי קובץ, תקצירי הפעלה.</p>
+
+  <h3>חוכמה חוצת-פרויקטים</h3>
+  <p>קובץ <code>general_workflows.json</code> משותף מכיל תובנות שחלות על כל פרויקט: ניהול סוכנים, אימות כפול (redundant verification), שיטת דלפי, מניעת הסחת קונטקסט, ארכיטקטורת worker-vs-expert.</p>
+
+  <h3>מבט-על</h3>
+  <table>
+    <tr><th>יכולת</th><th>מצב</th></tr>
+    <tr><td>זיכרון JSON</td><td><span class="status done">פעיל</span></td></tr>
+    <tr><td>שער PreToolUse</td><td><span class="status done">פעיל</span></td></tr>
+    <tr><td>רישום הפעלות</td><td><span class="status done">פעיל</span></td></tr>
+    <tr><td>שער פריסה (Playwright)</td><td><span class="status done">פעיל</span></td></tr>
+    <tr><td>תובנות משותפות</td><td><span class="status done">פעיל</span></td></tr>
+    <tr><td>ביקורת פרויקטים</td><td><span class="status partial">ידני</span></td></tr>
+    <tr><td>קוד סוכן (Python)</td><td><span class="status missing">חסר</span></td></tr>
+  </table>
+</div>
+
+<!-- ══════ FW-GAPS ══════ -->
+<div class="section" id="fw-gaps">
+  <h2>פערים קריטיים</h2>
+
+  <h3>1. אין קוד סוכן בפועל</h3>
+  <p>ה-<code>README.md</code> מתאר ארכיטקטורה עם <code>Agent</code> class, שיטות <code>recall()</code> ו-<code>learn()</code>, ותבניות לעבודות (jobs) — אבל הקוד לא קיים. <code>pip install persistent-team</code> לא עובד. כל מה שנכתב הוא חזון ארכיטקטוני, לא מימוש.</p>
+
+  <div class="meaning">
+    פער מרכזי: כל סוכן היום הוא Claude Code עם CLAUDE.md. אין סוכנים עצמאיים שרצים, מפקידים ומתים בלי מעורבות אנושית.
+  </div>
+
+  <h3>2. ביקורת ידנית</h3>
+  <p>הביקורת ב-<code>audit.md</code> בוצעה ידנית ב-2026-02-15. אין סקריפט שמריץ אותה מחדש. 31 תיקיות פרויקט, 14 צוותים, 20 מפרטי .md רופפים — כל זה זוהה בזכות עבודה ידנית.</p>
+
+  <h3>3. ממצאים לא מובנים</h3>
+  <p>ממצאי סוכנים נשמרים כמערכי JSON בתוך <code>team.json</code>, אבל אין דרך לחפש בהם, לסנן, או לזהות כפילויות. 300 ממצאים ב-6 סוכנים = צוואר בקבוק ניהולי.</p>
+
+  <h3>4. עלויות בלתי נראות</h3>
+  <p>אין מעקב אחרי צריכת טוקנים, עלויות API, או יעילות הרצה. כל הרצה צורכת טוקנים — אבל אין דרך לדעת אם ההרצה הייתה כלכלית.</p>
+
+  <h3>5. תיקיות מתות ומפרטים יתומים</h3>
+  <p>5 תיקיות ריקות, 6 מפרטי <code>.md</code> בלי תיקיית פרויקט, 14,895 קבצי legacy בארכיון ישן. משקל מת שמסרבל את התמונה.</p>
+</div>
+
+<!-- ══════ FW-SHORT ══════ -->
+<div class="section" id="fw-short">
+  <h2>מפת דרכים — טווח קצר</h2>
+  <p>פעולות שניתן לבצע מיד, בהרצה אחת או שתיים. תשתית בסיסית.</p>
+
+  <h3>1. סקריפט ביקורת אוטומטי</h3>
+  <p>סקריפט Python שסורק את <code>projects/</code> ו-<code>teams/</code>, מזהה תיקיות ריקות, פרויקטים ללא team.json, מפרטי .md יתומים, ומייצר את <code>audit.md</code> מחדש. הרצה יומית או לפי דרישה.</p>
+
+  <h3>2. דה-דופליקציית ממצאים</h3>
+  <p>סקריפט שקורא את כל ה-<code>team.json</code>, מזהה ממצאים כפולים (לפי דמיון טקסטואלי), ומציע מיזוג. כשצוות צובר 100+ ממצאים, כפילויות מתחילות להצטבר.</p>
+
+  <h3>3. לוח מחוונים לעלויות</h3>
+  <p>רישום צריכת טוקנים בכל הפעלה. לוח פשוט (HTML סטטי) שמראה: עלות לפרויקט, עלות להפעלה, מגמות לאורך זמן.</p>
+
+  <h3>4. תבניות לתקצירים</h3>
+  <p>תבניות סטנדרטיות ל-<code>digests.log</code>: מה בוצע, מה נלמד, מה נשאר פתוח. היום כל תקציר שונה. תבנית אחידה מאפשרת ניתוח אוטומטי.</p>
+</div>
+
+<!-- ══════ FW-MEDIUM ══════ -->
+<div class="section" id="fw-medium">
+  <h2>מפת דרכים — טווח בינוני</h2>
+  <p>פרויקטים שדורשים כמה הפעלות ותכנון ארכיטקטוני.</p>
+
+  <h3>1. רישום התמחויות</h3>
+  <p>היום התמחויות סוכנים צומחות אורגנית מהממצאים. צריך רישום מפורש: כל סוכן מפרסם את ההתמחויות שלו, ופרויקט חדש יכול "לשאול" סוכן מפרויקט אחר.</p>
+
+  <h3>2. גרף ידע</h3>
+  <p>המרת ממצאים שטוחים (מערך JSON) לגרף: ממצא → קשור ל-ממצא, ממצא → סותר ממצא, ממצא → מרחיב ממצא. חיפוש סמנטי במקום חיפוש טקסטואלי.</p>
+
+  <h3>3. ציון איכות QA</h3>
+  <p>דירוג ממצאים לפי: מקוריות (האם כבר ידוע?), אפשרות אימות (האם ניתן לבדוק?), השפעה (האם שינה משהו?). ממצאים שמדורגים נמוך בכל שלושת → מועמדים למחיקה.</p>
+
+  <h3>4. לוח פריסה</h3>
+  <p>מצב כל אתר מפרויקט אלכסון במקום אחד: URL, תאריך פריסה אחרונה, מצב בדיקות, גרסה. היום צריך לבדוק כל אתר בנפרד.</p>
+
+  <h3>5. ניתוחי-שורש</h3>
+  <p>מנגנון post-mortem אוטומטי: כשסוכן נכשל (3+ ניסיונות לאותה משימה), מפעיל ניתוח-שורש שמתועד ב-team.json. מונע מהגלגול הבא לחזור על אותה טעות.</p>
+</div>
+
+<!-- ══════ FW-LONG ══════ -->
+<div class="section" id="fw-long">
+  <h2>מפת דרכים — טווח ארוך</h2>
+  <p>שינויים ארכיטקטוניים שדורשים תכנון עמוק.</p>
+
+  <h3>1. גרסאות team.json</h3>
+  <p>היום team.json נדרס בכל הפעלה. צריך: גרסאות (v1, v2, ...) עם diff בין גרסאות, יכולת rollback, ו-merge שלושה-כיווני כש-Dropbox מסנכרן בין מחשבים.</p>
+
+  <h3>2. ירושה חוצת-פרויקטים</h3>
+  <p>פרויקט חדש יורש ממצאים רלוונטיים מפרויקטים קיימים — לא רק תובנות כלליות מ-<code>general_workflows.json</code>, אלא ממצאי-תחום שרלוונטיים. דוגמה: פרויקט מחקר חדש יורש את תבנית הצנרת מ-bituach_leumi.</p>
+
+  <h3>3. שאילתות בשפה טבעית</h3>
+  <p>"מה הסוכנים למדו על אימות כפול?" — שאילתה שרצה על כל ה-team.json וה-general_workflows ומחזירה תשובה מרוכזת. LLM כממשק חיפוש מעל בסיס הידע.</p>
+
+  <h3>4. מיזוג רב-מכונתי</h3>
+  <p>כשאותו team.json מסונכרן דרך Dropbox בין שני מחשבים ושני סוכנים עובדים במקביל — צריך אסטרטגיית מיזוג שלא מאבדת ממצאים. CRDT או OT לממצאי סוכנים.</p>
+
+  <h3>5. סוכנים אוטונומיים</h3>
+  <p>מימוש ה-Agent class שמתואר ב-README: סוכן Python שרץ, קורא team.json, מבצע עבודה, מפקיד ממצאים, ומסיים — בלי Claude Code ובלי אדם בלולאה.</p>
+
+  <h3>6. פדרציה</h3>
+  <p>צוותים ממסגרות שונות שמשתפים ידע: צוות א' מגלה דפוס → מפרסם כ"ממצא פדרטיבי" → צוות ב' צורך אותו אוטומטית. רשת של צוותים במקום צוותים בודדים.</p>
+
+  <div class="highlight-box">
+    מכל הפריטים ברשימה, סוכנים אוטונומיים הוא הפריט המשנה-משחק: הוא מתרגם את החזון הארכיטקטוני למציאות עובדת.
+  </div>
+</div>
+
+
+<!-- ╔═══════════════════════════════════════════════════╗ -->
+<!-- ║         WING 2 — DIAGONAL LENS                   ║ -->
+<!-- ╚═══════════════════════════════════════════════════╝ -->
+
+<div class="wing-divider"><span>כנף ב' — העדשה האלכסונית</span></div>
+
+<!-- ══════ DIAG-INTRO ══════ -->
+<div class="section" id="diag-intro">
+  <h2>מסגרת האלכסון: עדשה אחת, תחומים רבים</h2>
+
+  <p>הפרויקט האלכסוני (Diagonal) טוען טענה מרכזית אחת: אידיאולוגיה שמקורה במרקסיזם ובפוסטמודרניזם כובשת מוסדות ליברליים באמצעות מניפולציה לשונית וחתרנות אפיסטמולוגית. התגובה מהימין משקפת את אותה פתולוגיה — ושתיהן הורסות את היכולת המשותפת למצוא אמת.</p>
+
+  <p>הטענה הזו לא חלה על תחום אחד. היא חלה בו-זמנית על סוציולוגיה, פסיכולוגיה, חינוך, משפט ובריאות — כי המנגנון זהה. מה שמשתנה הוא רק הביטוי המקומי.</p>
+
+  <div class="meaning">
+    זו לא "תיאוריית קונספירציה". זו מערכת אמרגנטית שבה כל צומת פועל לפי תמריצים פנימיים שבמקרה מתיישרים. כלל ה-3%: מיעוט מוטיבציוני מעצב רוב אדיש.
+  </div>
+</div>
+
+<!-- ══════ DIAG-LENSES ══════ -->
+<div class="section" id="diag-lenses">
+  <h2>שלוש עדשות ניתוח</h2>
+
+  <p>כל תחום נבחן דרך שלוש עדשות שונות. השילוב ביניהן חושף את המנגנון המלא:</p>
+
+  <div class="lens-grid">
+    <div class="lens-card epistemological">
+      <h4>עדשה אפיסטמולוגית — מה נחשב "ידע"?</h4>
+      <p>כיצד מנגנון ייצור הידע בתחום שונה: מה מותר לחקור, אילו שאלות "אסורות", כיצד "קונצנזוס מקצועי" נבנה מלאכותית, ומתי מחלוקת מדעית לגיטימית מוגדרת כ"פוביה".</p>
+    </div>
+    <div class="lens-card psychological">
+      <h4>עדשה פסיכולוגית — מה מניע את האנשים?</h4>
+      <p>כיצד זהות אישית נקשרת לעמדה אידיאולוגית, כיצד דיסוננס קוגניטיבי מונע חשיבה ביקורתית, וכיצד נאמנות שבטית מחליפה שיקול דעת עצמאי.</p>
+    </div>
+    <div class="lens-card institutional">
+      <h4>עדשה מוסדית — איך המוסדות נכבשים?</h4>
+      <p>כיצד ארגונים מקצועיים, מוסדות חינוך, ומערכות משפט משנים כללי משחק מבפנים: הרחבת הגדרות, איחוד סמכויות, דחיקת מתנגדים, והפיכת חריגות לנורמה.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ══════ DIAG-CONCEPTS ══════ -->
+<div class="section" id="diag-concepts">
+  <h2>מושגי מפתח</h2>
+
+  <h3>מילות שליטה (Control Words)</h3>
+  <p>מילים שנועדו למנוע שיח, לא לתאר מציאות. "טרנספוביה", "גזענות מבנית", "טיפולי המרה" — כשמונח חל על כל מי שמערער, הוא מאבד משמעות כתיאור אבל שומר על תפקידו ככלי השתקה.</p>
+
+  <h3>נאמנות שבטית למושגים נזילים (#22)</h3>
+  <blockquote>
+    נאמנות שבטית למושגים נזילים. זהו מצב של כניעות תודעה. נאמנות למושג כמו "התנגדות לדיכוי" שגוף אחד ובסופן של דבר אדם אחר יכולים להגדיר כרצונם. למשל "חמאס מדוכאים". או "גבר שלא מורשה להיכנס למתלתחות נשים" הוא מדוכא.
+    <span class="source">— ובחרת בחיים, מושג #22</span>
+  </blockquote>
+  <div class="meaning">
+    כלומר: הנאמנות היא לא למשמעות קבועה — אלא לזכות של מישהו אחר להגדיר את המשמעות. זו כניעת תודעה מבנית.
+  </div>
+
+  <h3>איחוד סמכויות (#23)</h3>
+  <blockquote>
+    איחוד סמכויות. סממן מובהק לפירור מרחבי שיח משותף. ביטול ביקורת רציונאלית בשם עמדה מוסרית וביטול ביקורת ערכית מצד אדם אחר בשם סמכות אקדמאית. איחוד סמכויות מבטל את ההגבלות הפנימיות של כל תחום.
+    <span class="source">— ובחרת בחיים, מושג #23</span>
+  </blockquote>
+  <div class="meaning">
+    כלומר: כשסמכות מוסרית וסמכות אקדמית מתמזגות, אין יותר ביקורת אפשרית — לא רציונלית ולא ערכית.
+  </div>
+
+  <h3>מודל הנגיף (Virus Model)</h3>
+  <p>האנלוגיה של Fahs & Karger (2016) — שהשוו בעצמן את אסטרטגיית לימודי הנשים לאבולה ו-HIV:</p>
+  <blockquote class="english">
+    "Women's Studies as Virus": positively compare their strategy to Ebola and HIV, explicitly describe training students as "symbolic viruses."
+    <span class="source">— Fahs &amp; Karger, 2016</span>
+  </blockquote>
+  <p>המבנה: חדירה (infiltrate) → חטיפה (hijack) → שכפול (replicate) → דיכוי מערכת החיסון (suppress immune system).</p>
+
+  <h3>דיקטטורת האותיות הקטנות (Fine Print Dictatorship)</h3>
+  <p>מטרות עמומות → יישום ספציפי → כוח שרירותי. כשהצהרת מדיניות אומרת "קידום שוויון" אבל ההנחיות המפורטות מגדירות "שוויון" כתוצאה ספציפית שנקבעת מראש.</p>
+
+  <h3>הלבנת רעיונות (Idea Laundering)</h3>
+  <p>טענה רדיקלית → מאמר אקדמי → מדיניות → דרישה מוסדית. כל שלב מסיר שכבת רדיקליות ומוסיף שכבת לגיטימיות.</p>
+
+  <div class="pipeline">
+<span class="highlight">academia</span> → teacher training → <span class="highlight">schools</span> → culture → <span class="highlight">government</span> → international bodies → back
+  </div>
+</div>
+
+<!-- ══════ DIAG-METHOD ══════ -->
+<div class="section" id="diag-method">
+  <h2>מתודולוגיה</h2>
+
+  <h3>מקורות ראשוניים — המילים שלהם</h3>
+  <p>העיקרון המרכזי: הוביל עם הציטוטים שלהם. מרקוזה, באטלר, פריירה, גירו, UNESCO — מצוטטים מילה במילה מהטקסטים המקוריים. לא פרשנות משנית.</p>
+
+  <blockquote class="english">
+    "There is work on the overt level and work on the covert level. It is subversive work."
+    <span class="source">— Zalmanson (Israel), on educational activism</span>
+  </blockquote>
+
+  <blockquote class="english">
+    "Communist revolution in the classroom without parents noticing."
+    <span class="source">— Michaeli (Israel)</span>
+  </blockquote>
+
+  <h3>ללא מסגור קונספירציה</h3>
+  <p>זו לא קונספירציה — זו מערכת אמרגנטית. כל צומת פועל לפי תמריצים פנימיים: אקדמאי שרוצה קביעות, ארגון שרוצה מימון, מורה שרוצה קידום. התמריצים מתיישרים בלי תיאום מפורש.</p>
+
+  <h3>קפדנות אמפירית</h3>
+  <p>15 ערים נסרקו (PROOCOLS), 6,064 תוכניות חינוכיות דורגו (Gefen), שיעור חיובי-שגוי ירד מ-96% ל-~2% עם סיווג מילות מפתח. הטענות נתמכות בנתונים כמותיים.</p>
+
+  <h3>Steel-Man</h3>
+  <p>כל טענה של הצד השני מוצגת בגרסה החזקה ביותר שלה לפני שנבחנת. הבחנה ברורה בין שמאל פופולרי (רפורמיסטים אמיתיים) לשמאל עמוק (אידיאולוגים הרסניים).</p>
+</div>
+
+<!-- ══════ DIAG-SOCIOLOGY ══════ -->
+<div class="section" id="diag-sociology">
+  <h2>יישום: סוציולוגיה — כיבוש מוסדי במדע החברה</h2>
+
+  <h3>השאלה</h3>
+  <p>כיצד תחום שמטרתו לחקור חברה הפך לתחום שמטרתו לשנות חברה — ומה ההשלכות על איכות הידע שהוא מייצר?</p>
+
+  <div class="lens-grid">
+    <div class="lens-card epistemological">
+      <h4>עדשה אפיסטמולוגית</h4>
+      <p>ההבחנה בין "חשיבה ביקורתית" ל"פדגוגיה ביקורתית" היא הבחנה יסודית: חשיבה ביקורתית בוחנת ערך אמת של טענות; פדגוגיה ביקורתית רואה כל טענה כביטוי כוח.</p>
+    </div>
+    <div class="lens-card psychological">
+      <h4>עדשה פסיכולוגית</h4>
+      <p>חוקרים שמציגים ממצאים "לא נוחים" מסומנים בתוויות ("גזען", "פוביסט") שפוגעות בזהותם המקצועית. הבחירה: שתיקה עצמית או סיכון קריירה.</p>
+    </div>
+    <div class="lens-card institutional">
+      <h4>עדשה מוסדית</h4>
+      <p>הצנרת: אקדמיה → הכשרת מורים → בתי ספר → תרבות → ממשל. ארגונים מקצועיים (כמו AAP) מייצרים "קונצנזוס" מלאכותי על ידי מניפולציית מקורות.</p>
+    </div>
+  </div>
+
+  <blockquote class="english">
+    "Critical thinking evaluates 'truth value'; critical pedagogy sees claims as 'expressions of power.'"
+    <span class="source">— Bailey, 2017</span>
+  </blockquote>
+
+  <div class="meaning">
+    במשפט אחד: תחום שנבנה כדי לתאר מציאות הפך לתחום שנבנה כדי לשנות מציאות — ובתהליך איבד את היכולת לתאר.
+  </div>
+</div>
+
+<!-- ══════ DIAG-PSYCHOLOGY ══════ -->
+<div class="section" id="diag-psychology">
+  <h2>יישום: פסיכולוגיה — קשירת זהות ודיסוננס קוגניטיבי</h2>
+
+  <h3>השאלה</h3>
+  <p>כיצד עמדות אידיאולוגיות הופכות לחלק מזהות אישית — ולמה זה הופך אותן לבלתי ניתנות לשינוי?</p>
+
+  <div class="lens-grid">
+    <div class="lens-card epistemological">
+      <h4>עדשה אפיסטמולוגית</h4>
+      <p>כש"ידע" מוגדר דרך "חוויה מוחצנת" (lived experience) ולא דרך ראיות חיצוניות, אין מנגנון לתיקון. מי שחווה משהו לא יכול להיות "לא צודק" — כי החוויה היא הסמכות.</p>
+    </div>
+    <div class="lens-card psychological">
+      <h4>עדשה פסיכולוגית</h4>
+      <p>לחץ מצד סביבה, חברים, קריירה — אבל ברמה העמוקה ביותר זה עניין של זהות. אימוץ עמדה פותר דיסוננס קוגניטיבי: כשהעמדה הפכה לחלק מ"מי אני", לוותר עליה שקול לוותר על עצמי.</p>
+    </div>
+    <div class="lens-card institutional">
+      <h4>עדשה מוסדית</h4>
+      <p>מוסדות הכשרה מקצועית (פקולטות לפסיכולוגיה, עבודה סוציאלית, חינוך) מחייבים "הצהרת ערכים" שבפועל היא הצהרת נאמנות. מי שלא מצהיר — לא מתקדם.</p>
+    </div>
+  </div>
+
+  <div class="meaning">
+    במשפט אחד: כשאידיאולוגיה הופכת לזהות, ביקורת על האידיאולוגיה נתפסת כתקיפה אישית — ולכן כל דיון רציונלי נחסם.
+  </div>
+</div>
+
+<!-- ══════ DIAG-EDUCATION ══════ -->
+<div class="section" id="diag-education">
+  <h2>יישום: חינוך — פדגוגיה ביקורתית מחליפה הוראה</h2>
+
+  <h3>השאלה</h3>
+  <p>כיצד מערכת שנועדה ללמד ידע ומיומנויות הפכה למערכת שנועדה לעצב תודעה — ומי הרוויח מהשינוי?</p>
+
+  <div class="lens-grid">
+    <div class="lens-card epistemological">
+      <h4>עדשה אפיסטמולוגית</h4>
+      <p>גירו (Giroux) מודה שהשם "ביקורתי" נבחר כי מורים לא יכלו להזדהות עם "רדיקלי". שינוי שם, לא שינוי תוכן. "פדגוגיה ביקורתית" היא פדגוגיה רדיקלית עם מסכה.</p>
+    </div>
+    <div class="lens-card psychological">
+      <h4>עדשה פסיכולוגית</h4>
+      <p>מורים שמאמצים את השפה מקבלים תחושת שליחות מוסרית. מי שלא מאמץ חש "מפגר", "לא רגיש". לחץ חברתי-מקצועי שפועל ללא כפייה מפורשת.</p>
+    </div>
+    <div class="lens-card institutional">
+      <h4>עדשה מוסדית</h4>
+      <p>UNESCO מצטט במפורש את מרקוזה ב"עסק שלא הושלם". תוכניות SEL (למידה חברתית-רגשית) חודרות כ"מיומנויות חיים" ומכילות תוכן אידיאולוגי. 6,064 תוכניות Gefen: מגדר+מיניות = פי 19 הרמה לדירוג חתרני 4-5.</p>
+    </div>
+  </div>
+
+  <blockquote class="english">
+    "Critical" was chosen because teachers couldn't identify with "radical."
+    <span class="source">— Giroux, on the naming of critical pedagogy</span>
+  </blockquote>
+
+  <blockquote class="english">
+    UNESCO explicitly cites Marcuse's One-Dimensional Man as "unfinished business."
+    <span class="source">— UNESCO, Knowledge-driven actions: transforming higher education, 2022</span>
+  </blockquote>
+
+  <div class="meaning">
+    במשפט אחד: מערכת החינוך הפכה מצנרת ידע לצנרת אידיאולוגיה — ותוכניות "מיומנויות חיים" הן הכלי המרכזי.
+  </div>
+</div>
+
+<!-- ══════ DIAG-LAW ══════ -->
+<div class="section" id="diag-law">
+  <h2>יישום: משפט — סחיפה הגדרתית במסגרות חוקיות</h2>
+
+  <h3>השאלה</h3>
+  <p>כיצד מושגים משפטיים ברורים (כמו "אפליה", "הגנה", "שוויון") משנים משמעות ללא שינוי חקיקה — ומי שולט בהגדרות החדשות?</p>
+
+  <div class="lens-grid">
+    <div class="lens-card epistemological">
+      <h4>עדשה אפיסטמולוגית</h4>
+      <p>"שוויון" עבר ממשמעות פרוצדורלית (כולם חלים עליהם אותם כללים) למשמעות תוצאתית (התוצאות חייבות להיות שוות). שינוי הגדרה = שינוי חוק בלי חקיקה.</p>
+    </div>
+    <div class="lens-card psychological">
+      <h4>עדשה פסיכולוגית</h4>
+      <p>שופטים ומשפטנים שרוצים להיתפס כ"מתקדמים" מאמצים הגדרות חדשות ללא בחינה ביקורתית. כמו באקדמיה — לחץ חברתי ולא כפייה מפורשת.</p>
+    </div>
+    <div class="lens-card institutional">
+      <h4>עדשה מוסדית</h4>
+      <p>דוגמה: הרחבת המושג "טיפולי המרה". במקור — ניסיונות פוגעניים לשנות נטייה מינית. בהרחבה — כל חקירה פסיכולוגית של ספקות מגדריים, המתנה צופה, ושיחה טיפולית חוקרנית. הרחבת הגדרה = הרחבת סמכות.</p>
+    </div>
+  </div>
+
+  <div class="meaning">
+    במשפט אחד: כשמי ששולט בהגדרות שולט בחוק, דיקטטורת האותיות הקטנות מחליפה דמוקרטיה חקיקתית.
+  </div>
+</div>
+
+<!-- ══════ DIAG-HEALTH ══════ -->
+<div class="section" id="diag-health">
+  <h2>יישום: רפואה ובריאות — ראיות כפופות לאידיאולוגיה</h2>
+
+  <h3>השאלה</h3>
+  <p>כיצד תחום שמבוסס על ראיות (evidence-based medicine) הגיע למצב שבו המלצות "מבוססות ראיות" מסתמכות על ראיות שהוערכו כ"נמוכות" או "נמוכות מאוד"?</p>
+
+  <div class="lens-grid">
+    <div class="lens-card epistemological">
+      <h4>עדשה אפיסטמולוגית</h4>
+      <p>האגודה האנדוקרינולוגית השתמשה בשיטת GRADE (הסטנדרט הזהב) לבחון את ההנחיות שלה עצמה. התוצאה: כל ההמלצות בנוגע למתבגרים — "נמוכות" או "נמוכות מאוד". בכל זאת ניתנו המלצות חזקות. הפרת עקרונות GRADE מבפנים.</p>
+    </div>
+    <div class="lens-card psychological">
+      <h4>עדשה פסיכולוגית</h4>
+      <p>רופאים שמעלים ספקות לגבי חוסמי התבגרות או טיפול הורמונלי בקטינים מסומנים כ"טרנספובים". ג'יימס קנטור (חוקר מיניות בכיר, הומוסקסואל בעצמו) תיעד כיצד ה-AAP ניהל מניפולציה שיטתית של מקורות.</p>
+    </div>
+    <div class="lens-card institutional">
+      <h4>עדשה מוסדית</h4>
+      <p>שש מדינות מערביות שינו מדיניות (שוודיה, פינלנד, בריטניה, צרפת, אוסטרליה, ניו זילנד). WPATH הוריד גילאי מינימום ומחק פרק "אתיקה" ב-SOC8. הפרוטוקול ההולנדי — הבסיס לכל הגישה — מומן על ידי חברת התרופות שמייצרת חוסמי התבגרות.</p>
+    </div>
+  </div>
+
+  <blockquote class="english">
+    "The AAP not only claims an empirical foundation that does not exist, but also claims the existence of moral consensus, such that every opponent is described as motivated by bad intentions."
+    <span class="source">— Analysis of AAP policy corruption</span>
+  </blockquote>
+
+  <blockquote class="english">
+    "The field of sexuality research in the US and Canada has collapsed and lost its scientific character."
+    <span class="source">— James Cantor</span>
+  </blockquote>
+
+  <div class="meaning">
+    במשפט אחד: כש"קונצנזוס מקצועי" נבנה על ידי השתקת מתנגדים ומניפולציית מקורות, רפואה מבוססת-ראיות הופכת לרפואה מבוססת-אידיאולוגיה.
+  </div>
+</div>
+
+<!-- ══════ DIAG-SYNTHESIS ══════ -->
+<div class="section" id="diag-synthesis">
+  <h2>סינתזה: למה עדשה אחת חוצת-תחומים</h2>
+
+  <h3>אותו מנגנון, ביטויים שונים</h3>
+  <p>בכל חמשת התחומים זיהינו את אותו דפוס שחוזר:</p>
+
+  <table>
+    <tr><th>שלב</th><th>תיאור</th></tr>
+    <tr><td>1. שינוי הגדרות</td><td>מושגים ברורים הופכים לעמומים ("שוויון", "אפליה", "מין", "טיפולי המרה")</td></tr>
+    <tr><td>2. איחוד סמכויות</td><td>סמכות מוסרית + סמכות אקדמית מתמזגות → ביקורת בלתי אפשרית</td></tr>
+    <tr><td>3. השתקה</td><td>מבקרים מתויגים ("פוביסט", "גזען", TERF) → צנזורה עצמית</td></tr>
+    <tr><td>4. קונצנזוס מלאכותי</td><td>מניפולציית מקורות + מחיקת מחלוקות = "הסכמה מקצועית"</td></tr>
+    <tr><td>5. צנרת מוסדית</td><td>אקדמיה → הכשרה → שטח → מדיניות → בין-לאומי → חזרה</td></tr>
+  </table>
+
+  <h3>למה זה חשוב</h3>
+  <p>אם המנגנון היה ייחודי לתחום אחד, אפשר היה להסביר אותו כ"כשל מקומי". העובדה שאותו מנגנון פועל בסוציולוגיה, פסיכולוגיה, חינוך, משפט ובריאות — בו-זמנית, עם אותם שחקנים, אותה שפה, ואותם תמריצים — מצביעה על בעיה מערכתית.</p>
+
+  <h3>הצד השני של המטבע</h3>
+  <p>הימין המתעורר הוא תמונת מראה: אותה פסיכולוגיה (ודאות מוסרית ללא מאמץ), אותה סוציולוגיה (זהות שבטית, מבחני טוהר), אותה אפיסטמולוגיה (דחיית ידע מוסדי). התגובה מובנת — אבל קטסטרופלית: במקום לדרוש שמוסדות יחזרו לסטנדרטים אפיסטמיים, היא נוטשת ידע מוסדי בכלל.</p>
+
+  <div class="highlight-box">
+    שני הצדדים הורסים את אותו דבר: היכולת המשותפת של חברה למצוא אמת.
+    <br>
+    ההבדל: השמאל העמוק כובש מוסדות מבפנים. הימין נוטש אותם מבחוץ. התוצאה זהה — אין מרחב שיח משותף.
+  </div>
+</div>
+
+</div><!-- .container -->
+
+<footer>
+  פרויקט אלכסון — צבי שלם | 2026
+  <br>
+  <a href="https://aosshalem-dev.github.io/framework-philosophy/">אתר זה</a> |
+  <a href="https://gnostocracy.com">ציטוטים</a> |
+  <a href="https://aosshalem-dev.github.io/derug-arim/">דירוג ערים</a> |
+  <a href="https://aosshalem-dev.github.io/educational-programs/">תוכניות חינוכיות</a>
+</footer>
+
+<script>
+// Smooth scroll
+document.querySelectorAll('nav a, .toc a').forEach(a => {
+  a.addEventListener('click', e => {
+    const h = a.getAttribute('href');
+    if (h && h.startsWith('#')) {
+      e.preventDefault();
+      const t = document.querySelector(h);
+      if (t) window.scrollTo({ top: t.getBoundingClientRect().top + window.scrollY - 50, behavior: 'smooth' });
+    }
+  });
+});
+
+// Active link on scroll
+const sections = document.querySelectorAll('.section[id]');
+const navLinks = document.querySelectorAll('nav a');
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(s => {
+    if (window.scrollY >= s.offsetTop - 80) current = s.id;
+  });
+  navLinks.forEach(a => {
+    a.classList.remove('active');
+    if (a.getAttribute('href') === '#' + current) a.classList.add('active');
+  });
+});
+</script>
+
+</body>
+</html>
